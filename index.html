@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>ZBC TV Live | Sancho Tech</title>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #087cff;
+  --yellow: #ffd600;
+  --purple: #8b5cf6;
+  --black: #080b18;
+  --card: #11182a;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px 20px;
+  background: #10172a;
+  border-bottom: 2px solid var(--blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.live {
+  font-size: 12px;
+  background: #e63946;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .55; }
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  color: var(--yellow);
+}
+
+.player-container {
+  background: black;
+  border: 1px solid var(--blue);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #087cff30;
+}
+
+video {
+  width: 100%;
+  display: block;
+  background: black;
+  aspect-ratio: 16/9;
+}
+
+.status {
+  padding: 14px;
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.error {
+  color: #ff6868;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+button {
+  background: linear-gradient(120deg, var(--blue), var(--purple));
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: var(--yellow);
+  color: black;
+}
+
+.info {
+  margin-top: 25px;
+  padding: 22px;
+  background: var(--card);
+  border-left: 4px solid var(--yellow);
+  border-radius: 10px;
+}
+
+.info h3 {
+  color: var(--blue);
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.socials a {
+  color: white;
+  font-size: 25px;
+  transition: .3s;
+}
+
+.socials a:hover {
+  color: var(--yellow);
+  transform: translateY(-4px);
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #10172a;
+  border-top: 1px solid #26334c;
+  color: #aaa;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--yellow);
+}
+
+.credit {
+  color: var(--blue);
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    SANCHO<span>TECH</span>
+  </div>
+  <div class="live">● LIVE</div>
+</header>
+
+<main>
+
+  <h2><i class="fas fa-tv"></i> ZBC Television Live</h2>
+
+  <p>Watch ZBC TV live online, powered by Sancho Tech.</p>
+
+  <div class="player-container">
+    <video id="video" controls autoplay playsinline></video>
+  </div>
+
+  <div class="status" id="status">
+    Connecting to live stream...
+  </div>
+
+  <div class="controls">
+    <button onclick="loadStream()">
+      <i class="fas fa-sync"></i> Reload Stream
+    </button>
+
+    <button onclick="fullscreen()">
+      <i class="fas fa-expand"></i> Fullscreen
+    </button>
+  </div>
+
+  <div class="info">
+    <h3><i class="fas fa-satellite-dish"></i> Live Television</h3>
+    <p>Enjoy ZBC Television live streaming through the Sancho Tech platform.</p>
+    <p><i class="fas fa-bolt"></i> Technology • Innovation • Entertainment</p>
+  </div>
+
+  <h3 style="text-align:center;color:#ffd600">
+    CONNECT WITH SANCHO TECH
+  </h3>
+
+  <div class="socials">
+    <a href="https://www.youtube.com/@SanchoTech" target="_blank" aria-label="YouTube">
+      <i class="fab fa-youtube"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@sancho.tech.zw" target="_blank" aria-label="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="https://www.facebook.com/sancho.tech.zw" target="_blank" aria-label="Facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/sancho_tech_zw" target="_blank" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://wa.me/263780325289" target="_blank" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 SANCHO TECH. All Rights Reserved.</p>
+  <p>ZBC TV Live Streaming Platform</p>
+  <div class="credit">
+    DEVELOPED BY SANCHO TECH
+  </div>
+  <p>Powered by Innovation.</p>
+</footer>
+
+<script>
+const API_URL = "https://apis.top.co.zw/v1/zbc-stream?channel=9";
+const API_KEY = "hst_live_lJD1EJlS2V9LmC2PL-GZmJXXx45EQcYB";
+
+const video = document.getElementById("video");
+const statusEl = document.getElementById("status");
+
+let hls = null;
+
+function setStatus(message, error = false) {
+  statusEl.textContent = message;
+  statusEl.className = error ? "status error" : "status";
+}
+
+function findStreamUrl(obj) {
+  if (!obj) return null;
+
+  if (typeof obj === "string") {
+    if (/^https?:\/\//i.test(obj) &&
+        (obj.includes(".m3u8") || obj.includes("stream"))) {
+      return obj;
+    }
+    return null;
+  }
+
+  if (Array.isArray(obj)) {
+    for (const item of obj) {
+      const result = findStreamUrl(item);
+      if (result) return result;
+    }
+    return null;
+  }
+
+  if (typeof obj === "object") {
+    const keys = [
+      "stream_url", "streamUrl", "url",
+      "play_url", "playUrl", "hls",
+      "m3u8", "stream", "source"
+    ];
+
+    for (const key of keys) {
+      if (obj[key]) {
+        const result = findStreamUrl(obj[key]);
+        if (result) return result;
+      }
+    }
+
+    for (const value of Object.values(obj)) {
+      const result = findStreamUrl(value);
+      if (result) return result;
+    }
+  }
+
+  return null;
+}
+
+function destroyPlayer() {
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
+function playHLS(url, needsApiKey = false) {
+  destroyPlayer();
+
+  if (Hls.isSupported()) {
+    hls = new Hls({
+      xhrSetup: function(xhr) {
+        if (needsApiKey) {
+          xhr.setRequestHeader("x-api-key", API_KEY);
+        }
+      }
+    });
+
+    hls.loadSource(url);
+    hls.attachMedia(video);
+
+    hls.on(Hls.Events.MANIFEST_PARSED, function() {
+      setStatus("● LIVE — Stream connected");
+
+      video.play().catch(() => {
+        setStatus("Stream loaded — press Play to start");
+      });
+    });
+
+    hls.on(Hls.Events.ERROR, function(event, data) {
+      if (data.fatal) {
+        setStatus("Playback error: " + data.details, true);
+
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          hls.startLoad();
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          hls.recoverMediaError();
+        } else {
+          destroyPlayer();
+        }
+      }
+    });
+
+    return;
+  }
+
+  if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = url;
+    video.play().catch(() => {
+      setStatus("Stream loaded — press Play to start");
+    });
+    setStatus("Stream loaded");
+    return;
+  }
+
+  setStatus("Your browser does not support HLS playback", true);
+}
+
+async function loadStream() {
+  setStatus("Connecting to ZBC TV...");
+  destroyPlayer();
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: {
+        "x-api-key": API_KEY
+      },
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("API HTTP error " + response.status);
+    }
+
+    const text = await response.text();
+    const trimmed = text.trim();
+
+    if (trimmed.startsWith("#EXTM3U")) {
+      setStatus("HLS playlist received...");
+      playHLS(API_URL, true);
+      return;
+    }
+
+    let data;
+
+    try {
+      data = JSON.parse(trimmed);
+    } catch {
+      throw new Error("Unrecognized API response");
+    }
+
+    const streamUrl = findStreamUrl(data);
+
+    if (!streamUrl) {
+      throw new Error("No stream URL found");
+    }
+
+    setStatus("Starting ZBC TV...");
+    playHLS(streamUrl);
+
+  } catch (error) {
+    console.error(error);
+    setStatus("Stream error: " + error.message, true);
+  }
+}
+
+function fullscreen() {
+  const container = video.parentElement;
+
+  if (container.requestFullscreen) {
+    container.requestFullscreen();
+  } else if (video.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+  }
+}
+
+loadStream();
+</script>
+
+</body>
+</html>
