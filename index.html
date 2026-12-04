@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b18">
-<title>ZBC TV Live | Sancho Tech</title>
+<title>SANCHO TECH | ZBC TV LIVE</title>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -12,6 +12,8 @@
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 :root {
@@ -19,33 +21,171 @@
   --yellow: #ffd600;
   --purple: #8b5cf6;
   --black: #080b18;
-  --card: #11182a;
+  --card: rgba(17,24,42,.88);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   background: var(--black);
   color: white;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
+/* LOADING SCREEN */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #050713;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--blue);
+}
+
+.loader-logo span {
+  color: var(--blue);
+}
+
+.loader-ring {
+  width: 65px;
+  height: 65px;
+  border: 4px solid #18243e;
+  border-top: 4px solid var(--blue);
+  border-right: 4px solid var(--purple);
+  border-radius: 50%;
+  margin: 30px 0;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 25px #087cff55;
+}
+
+.loading-text {
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 3px;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  50% { opacity: .4; }
+}
+
+/* ANIMATED BACKGROUND */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, #087cff20, transparent 35%),
+    radial-gradient(circle at 80% 70%, #8b5cf620, transparent 35%),
+    #080b18;
+}
+
+.grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#087cff12 1px, transparent 1px),
+    linear-gradient(90deg, #087cff12 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: gridMove 20s linear infinite;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@keyframes gridMove {
+  from { transform: perspective(500px) rotateX(20deg) translateY(0); }
+  to { transform: perspective(500px) rotateX(20deg) translateY(45px); }
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--blue);
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* HEADER */
+
 header {
-  padding: 18px 20px;
-  background: #10172a;
+  padding: 15px 20px;
+  background: rgba(8,11,24,.9);
+  backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--blue);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 0 25px #087cff20;
 }
 
 .logo {
   font-size: 23px;
-  font-weight: bold;
+  font-weight: 900;
   letter-spacing: 1px;
 }
 
 .logo span {
   color: var(--blue);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clock {
+  font-size: 11px;
+  color: var(--yellow);
+  padding: 7px 10px;
+  border: 1px solid #ffd60055;
+  border-radius: 6px;
+  background: #ffd6000c;
+  font-family: monospace;
 }
 
 .live {
@@ -61,22 +201,73 @@ header {
   50% { opacity: .55; }
 }
 
+/* MAIN */
+
 main {
   max-width: 1000px;
   margin: auto;
-  padding: 20px;
+  padding: 25px 18px;
 }
 
-h2 {
-  color: var(--yellow);
+.hero {
+  text-align: center;
+  margin: 15px 0 25px;
 }
+
+.hero h1 {
+  font-size: clamp(25px, 5vw, 42px);
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--blue), white, var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #aab8d0;
+  font-size: 14px;
+}
+
+.countdown {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 14px;
+  border: 1px solid #8b5cf655;
+  background: #8b5cf610;
+  border-radius: 8px;
+  color: var(--yellow);
+  font-size: 12px;
+  font-family: monospace;
+}
+
+/* PLAYER */
 
 .player-container {
   background: black;
   border: 1px solid var(--blue);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 0 25px #087cff30;
+  box-shadow: 0 0 30px #087cff25, 0 0 60px #8b5cf610;
+  position: relative;
+}
+
+.player-top {
+  padding: 12px 15px;
+  background: #10172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  border-bottom: 1px solid #26334c;
+}
+
+.player-top strong {
+  color: var(--yellow);
+}
+
+.video-wrap {
+  position: relative;
+  background: black;
 }
 
 video {
@@ -90,7 +281,8 @@ video {
   padding: 14px;
   text-align: center;
   color: #aaa;
-  font-size: 14px;
+  font-size: 13px;
+  background: #10172a;
 }
 
 .error {
@@ -113,11 +305,13 @@ button {
   cursor: pointer;
   font-size: 14px;
   font-weight: bold;
+  transition: .3s;
 }
 
 button:hover {
   background: var(--yellow);
   color: black;
+  transform: translateY(-2px);
 }
 
 .info {
@@ -126,10 +320,24 @@ button:hover {
   background: var(--card);
   border-left: 4px solid var(--yellow);
   border-radius: 10px;
+  border-top: 1px solid #26334c;
 }
 
 .info h3 {
   color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.info p {
+  line-height: 1.7;
+  color: #c4cce0;
+  margin: 7px 0;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--yellow);
+  margin-top: 30px;
 }
 
 .socials {
@@ -154,10 +362,14 @@ button:hover {
 footer {
   text-align: center;
   padding: 30px 15px;
-  background: #10172a;
+  background: rgba(16,23,42,.9);
   border-top: 1px solid #26334c;
   color: #aaa;
   font-size: 13px;
+}
+
+footer p {
+  margin: 7px 0;
 }
 
 footer strong {
@@ -168,31 +380,87 @@ footer strong {
   color: var(--blue);
   margin-top: 10px;
   font-weight: bold;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 14px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .clock {
+    font-size: 10px;
+  }
+
+  main {
+    padding: 18px 12px;
+  }
+
+  .controls button {
+    flex: 1;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- TECH LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">SANCHO<span>TECH</span></div>
+  <div class="loader-ring"></div>
+  <div class="loading-text">INITIALIZING STREAMING SYSTEM...</div>
+</div>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="background"></div>
+<div class="grid"></div>
+<div class="particles" id="particles"></div>
+
 <header>
   <div class="logo">
     SANCHO<span>TECH</span>
   </div>
-  <div class="live">● LIVE</div>
+
+  <div class="header-right">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="live">● LIVE</div>
+  </div>
 </header>
 
 <main>
 
-  <h2><i class="fas fa-tv"></i> ZBC Television Live</h2>
+  <section class="hero">
+    <h1>SANCHO TECH STREAMING</h1>
+    <p>Your digital entertainment gateway. Watch ZBC Television live online.</p>
+    <div class="countdown" id="countdown">
+      Loading New Year countdown...
+    </div>
+  </section>
 
-  <p>Watch ZBC TV live online, powered by Sancho Tech.</p>
+  <h2 style="color:var(--yellow);margin-bottom:15px">
+    <i class="fas fa-tv"></i> ZBC Television Live
+  </h2>
 
   <div class="player-container">
-    <video id="video" controls autoplay playsinline></video>
-  </div>
 
-  <div class="status" id="status">
-    Connecting to live stream...
+    <div class="player-top">
+      <span><i class="fas fa-satellite-dish"></i> ZBC TV</span>
+      <strong><i class="fas fa-circle"></i> LIVE BROADCAST</strong>
+    </div>
+
+    <div class="video-wrap">
+      <video id="video" controls autoplay playsinline></video>
+    </div>
+
+    <div class="status" id="status">
+      Connecting to live stream...
+    </div>
+
   </div>
 
   <div class="controls">
@@ -209,38 +477,41 @@ footer strong {
     <h3><i class="fas fa-satellite-dish"></i> Live Television</h3>
     <p>Enjoy ZBC Television live streaming through the Sancho Tech platform.</p>
     <p><i class="fas fa-bolt"></i> Technology • Innovation • Entertainment</p>
+    <p><i class="fas fa-globe"></i> Streaming service powered by Sancho Tech technology.</p>
   </div>
 
-  <h3 style="text-align:center;color:#ffd600">
+  <h3 class="section-title">
     CONNECT WITH SANCHO TECH
   </h3>
 
   <div class="socials">
-    <a href="https://www.youtube.com/@SanchoTech" target="_blank" aria-label="YouTube">
+
+    <a href="https://www.youtube.com/@SanchoTech" target="_blank" rel="noopener" aria-label="YouTube">
       <i class="fab fa-youtube"></i>
     </a>
 
-    <a href="https://www.tiktok.com/@sancho.tech.zw" target="_blank" aria-label="TikTok">
+    <a href="https://www.tiktok.com/@sancho.tech.zw" target="_blank" rel="noopener" aria-label="TikTok">
       <i class="fab fa-tiktok"></i>
     </a>
 
-    <a href="https://www.facebook.com/sancho.tech.zw" target="_blank" aria-label="Facebook">
+    <a href="https://www.facebook.com/sancho.tech.zw" target="_blank" rel="noopener" aria-label="Facebook">
       <i class="fab fa-facebook"></i>
     </a>
 
-    <a href="https://www.instagram.com/sancho_tech_zw" target="_blank" aria-label="Instagram">
+    <a href="https://www.instagram.com/sancho_tech_zw" target="_blank" rel="noopener" aria-label="Instagram">
       <i class="fab fa-instagram"></i>
     </a>
 
-    <a href="https://wa.me/263780325289" target="_blank" aria-label="WhatsApp">
+    <a href="https://wa.me/263780325289" target="_blank" rel="noopener" aria-label="WhatsApp">
       <i class="fab fa-whatsapp"></i>
     </a>
+
   </div>
 
 </main>
 
 <footer>
-  <p>© 2026 SANCHO TECH. All Rights Reserved.</p>
+  <p>© <span id="year"></span> SANCHO TECH. All Rights Reserved.</p>
   <p>ZBC TV Live Streaming Platform</p>
   <div class="credit">
     DEVELOPED BY SANCHO TECH
@@ -249,6 +520,8 @@ footer strong {
 </footer>
 
 <script>
+/* ORIGINAL STREAM API - PRESERVED */
+
 const API_URL = "https://apis.top.co.zw/v1/zbc-stream?channel=9";
 const API_KEY = "hst_live_lJD1EJlS2V9LmC2PL-GZmJXXx45EQcYB";
 
@@ -256,6 +529,71 @@ const video = document.getElementById("video");
 const statusEl = document.getElementById("status");
 
 let hls = null;
+
+/* LIVE CLOCK */
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+  document.getElementById("year").textContent = now.getFullYear();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+/* NEW YEAR COUNTDOWN */
+
+function updateCountdown() {
+  const now = new Date();
+  const nextYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+  const distance = nextYear - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("countdown").textContent =
+    "NEXT YEAR COUNTDOWN: " +
+    days + "D " +
+    hours + "H " +
+    minutes + "M " +
+    seconds + "S";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* FLOATING TECH PARTICLES */
+
+const particleBox = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const particle = document.createElement("div");
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+  particle.style.animationDelay = (-Math.random() * 15) + "s";
+  particle.style.opacity = Math.random();
+  particleBox.appendChild(particle);
+}
+
+/* LOADER */
+
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    document.getElementById("loader").classList.add("hide");
+  }, 1600);
+});
+
+/* STREAM PLAYER */
 
 function setStatus(message, error = false) {
   statusEl.textContent = message;
@@ -267,7 +605,7 @@ function findStreamUrl(obj) {
 
   if (typeof obj === "string") {
     if (/^https?:\/\//i.test(obj) &&
-        (obj.includes(".m3u8") || obj.includes("stream"))) {
+       (obj.includes(".m3u8") || obj.includes("stream"))) {
       return obj;
     }
     return null;
@@ -425,6 +763,8 @@ function fullscreen() {
     video.webkitEnterFullscreen();
   }
 }
+
+/* START STREAM */
 
 loadStream();
 </script>
